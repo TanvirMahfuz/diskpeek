@@ -5,7 +5,9 @@ It shows directory and file sizes in a human-readable format, skipping specified
 
 ## Features
 - Displays cumulative sizes for directories.
-- Skips directories like `.git` or `.venv` (customizable).
+- Shows the current folder by default, or everything inside it with `-n`.
+- Lists the biggest items first.
+- Skips any folder names you choose, such as `.git` or `.venv`.
 - Human-readable sizes (B, KB, MB, GB, etc.).
 - Colored terminal output for better readability.
 - Lightweight and easy to install.
@@ -15,7 +17,7 @@ It shows directory and file sizes in a human-readable format, skipping specified
 ### 1. Clone from GitHub
 
 ```bash
-git clone https://github.com/tanvirmahfuz22/diskpeek.git
+git clone https://github.com/TanvirMahfuz/diskpeek.git
 cd diskpeek
 ```
 
@@ -44,20 +46,27 @@ which diskpeek
 
 ## Usage
 
-Run from the terminal:
 ```bash
-diskpeek /path/to/directory .venv .git node_modules
-
+diskpeek [options] [directory] [folders to skip ...]
 ```
-- First argument: directory path (optional; defaults to current directory)
 
-- Following arguments: directories to skip (optional; defaults to .venv and .git)
-[only available if directory is given in the first argument]
+| Option | What it does |
+|---|---|
+| `-n`, `--nested` | Show everything, including all nested subfolders |
+| `-d N`, `--depth N` | Show N levels of folders (default 1; not with `-n`) |
+| `-s size\|name`, `--sort size\|name` | Order of items (default `size`, biggest first) |
+| `-t N`, `--top N` | Show only the first N items in each folder |
+| `--skip NAMES` | Leave out folders by name, separated by commas |
+| `-h`, `--help` | Show help |
 
-## Example:
+Skipped folders are not counted in the totals.
+
+## Examples
+
 ```bash
-diskpeek
-
-diskpeek ~/Desktop/folder .venv node_modules
-
+diskpeek                                 # items in the current folder
+diskpeek -n                              # everything
+diskpeek ~/Desktop/folder --depth 2 --top 5
+diskpeek --skip .git,node_modules
+diskpeek . .git node_modules             # same as above
 ```

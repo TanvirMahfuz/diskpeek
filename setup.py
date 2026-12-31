@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="diskpeek",
-    version="1.0.0",
+    version="1.2.0",
     description="Colored cumulative directory size analyzer",
     author="Tanvir Mahfuz Apurba",
     packages=find_packages(),
